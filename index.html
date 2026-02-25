@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kranphitcha - ลาบราดอร์ รีทรีฟเวอร์</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Prompt', sans-serif; }
+    html, body { height: 100%; margin: 0; }
+    .scroll-smooth { scroll-behavior: smooth; }
+    .nav-link { transition: all 0.3s ease; }
+    .nav-link:hover { transform: translateY(-2px); }
+    .card-hover { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(139, 90, 43, 0.2); }
+    .paw-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23d4a574' fill-opacity='0.1' d='M30 20c-2 0-4-2-4-5s2-5 4-5 4 2 4 5-2 5-4 5zm-10 5c-1.5 0-3-1.5-3-4s1.5-4 3-4 3 1.5 3 4-1.5 4-3 4zm20 0c-1.5 0-3-1.5-3-4s1.5-4 3-4 3 1.5 3 4-1.5 4-3 4zm-10 15c-5 0-10-4-10-8 0-3 3-6 10-6s10 3 10 6c0 4-5 8-10 8z'/%3E%3C/svg%3E");
+    }
+    .chat-bubble { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .bounce-slow { animation: bounce-slow 3s ease-in-out infinite; }
+    .gradient-text { background: linear-gradient(135deg, #8B5A2B 0%, #D4A574 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cream': '#FDF6E9',
+            'light-brown': '#D4A574',
+            'medium-brown': '#8B5A2B',
+            'dark-brown': '#5D3A1A',
+            'golden': '#F4C430',
+            'golden-dark': '#DAA520'
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full bg-cream"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 bg-dark-brown/95 backdrop-blur-sm z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-16"><a href="#home" class="flex items-center space-x-2">
+       <svg class="w-10 h-10 text-golden" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 7 4 7 7c0 2 1 3.5 2 4.5C7.5 12.5 6 14 6 16c0 3 2.5 6 6 6s6-3 6-6c0-2-1.5-3.5-3-4.5 1-1 2-2.5 2-4.5 0-3-2.5-5-5-5zm-3 5c0-.5.5-1 1-1s1 .5 1 1-.5 1-1 1-1-.5-1-1zm5 0c0-.5.5-1 1-1s1 .5 1 1-.5 1-1 1-1-.5-1-1zm-2 10c-1.5 0-3-1-3-2.5S10.5 12 12 12s3 1 3 2.5-1.5 2.5-3 2.5z" />
+       </svg><span id="site-title" class="text-2xl font-bold text-golden">Kranphitcha</span> </a>
+      <div class="hidden md:flex items-center space-x-1"><a href="#history" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">ประวัติ</a> <a href="#standard" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">มาตรฐาน</a> <a href="#personality" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">นิสัย</a> <a href="#nutrition" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">อาหาร</a> <a href="#exercise" class="nav-link ...">ออกกำลังกาย</a> <a href="#health" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">สุขภาพ</a> <a href="#training" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">การฝึก</a> <a href="#farm" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">เลือกฟาร์ม</a> <a href="#contact" class="nav-link px-3 py-2 bg-golden text-dark-brown rounded-full font-semibold hover:bg-golden-dark">ติดต่อเรา</a>
+      </div><button id="mobile-menu-btn" class="md:hidden text-cream p-2">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-brown border-t border-medium-brown">
+     <div class="px-4 py-3 space-y-2"><a href="#history" class="block py-2 text-cream hover:text-golden">ประวัติ</a> <a href="#standard" class="block py-2 text-cream hover:text-golden">มาตรฐาน</a> <a href="#personality" class="block py-2 text-cream hover:text-golden">นิสัย</a> <a href="#nutrition" class="block py-2 text-cream hover:text-golden">อาหาร</a> <a href="#exercise" class="nav-link px-3 py-2 text-cream hover:text-golden text-sm font-medium">ออกกำลังกาย</a>
+
+<a href="#exercise" class="block py-2 text-cream hover:text-golden">ออกกำลังกาย</a> class="block py-2 text-cream hover:text-golden">สุขภาพ</a> <a href="#training" class="block py-2 text-cream hover:text-golden">การฝึก</a> <a href="#farm" class="block py-2 text-cream hover:text-golden">เลือกฟาร์ม</a> <a href="#contact" class="block py-2 text-golden font-semibold">ติดต่อเรา</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative min-h-screen flex items-center justify-center paw-pattern pt-16">
+    <div class="absolute inset-0 bg-gradient-to-br from-cream via-light-brown/20 to-golden/20"></div>
+    <div class="relative z-10 text-center px-4 py-20">
+     <div class="mb-8">
+  <img src="Milo2.jpg" alt="Labrador Retriever" class="w-64 h-64 mx-auto rounded-full object-cover border-4 border-golden shadow-xl">
+      </svg>
+     </div>
+     <h1 class="text-5xl md:text-7xl font-bold text-dark-brown mb-4"><span class="gradient-text">Labrador Retriever</span></h1>
+     <p id="hero-tagline" class="text-xl md:text-2xl text-medium-brown mb-8 font-light">สุนัขที่ดีที่สุดสำหรับครอบครัว</p>
+     <p class="text-lg text-dark-brown/80 max-w-2xl mx-auto mb-10">ค้นพบทุกสิ่งที่คุณต้องรู้เกี่ยวกับลาบราดอร์ รีทรีฟเวอร์ สุนัขที่เป็นมิตร ฉลาด และเต็มไปด้วยความรัก</p><a href="#history" class="inline-flex items-center px-8 py-4 bg-medium-brown text-cream rounded-full font-semibold hover:bg-dark-brown transition-all shadow-lg hover:shadow-xl"> <span>เริ่มต้นเรียนรู้</span>
+      <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg></a>
+    </div>
+   </section><!-- History Section -->
+   <section id="history" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-dark-brown rounded-full text-sm font-medium mb-4">ประวัติศาสตร์</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">ประวัติและต้นกำเนิด</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="relative">
+       <div class="relative overflow-hidden rounded-3xl shadow-2xl">
+  <img src="Milo7.jpg" alt="Labrador History" class="w-full h-64 object-cover">
+        
+        </svg>
+       </div>
+       <div class="absolute -bottom-4 -right-4 bg-golden text-dark-brown px-6 py-3 rounded-2xl font-bold shadow-lg">
+        ตั้งแต่ ค.ศ. 1800
+       </div>
+      </div>
+      <div class="space-y-6">
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-golden/20 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-xl font-bold text-dark-brown mb-2">ต้นกำเนิดจากแคนาดา</h3>
+         <p class="text-medium-brown">ลาบราดอร์ รีทรีฟเวอร์ มีต้นกำเนิดจากเกาะนิวฟันด์แลนด์ ประเทศแคนาดา ในช่วงต้นศตวรรษที่ 19 โดยถูกพัฒนาขึ้นเพื่อช่วยชาวประมงในการดึงอวนและจับปลาที่หลุดจากตะขอ</p>
+        </div>
+       </div>
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-golden/20 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-xl font-bold text-dark-brown mb-2">การพัฒนาในอังกฤษ</h3>
+         <p class="text-medium-brown">ในช่วงกลางศตวรรษที่ 19 สุนัขเหล่านี้ถูกนำไปยังอังกฤษ และได้รับการพัฒนาให้เป็นสุนัขล่าสัตว์ปีกชั้นยอด มีความสามารถในการคาบและนำเหยื่อกลับมาโดยไม่ทำให้เสียหาย</p>
+        </div>
+       </div>
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0 w-12 h-12 bg-golden/20 rounded-full flex items-center justify-center">
+         <svg class="w-6 h-6 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="text-xl font-bold text-dark-brown mb-2">การรับรองอย่างเป็นทางการ</h3>
+         <p class="text-medium-brown">The Kennel Club (UK) รับรองลาบราดอร์เป็นสายพันธุ์อย่างเป็นทางการในปี ค.ศ. 1903 และ American Kennel Club (AKC) รับรองในปี ค.ศ. 1917 ปัจจุบันเป็นสุนัขที่ได้รับความนิยมสูงสุดในโลก</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Standard Section -->
+   <section id="standard" class="py-20 bg-gradient-to-b from-cream to-light-brown/20">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-medium-brown/20 text-dark-brown rounded-full text-sm font-medium mb-4">มาตรฐานสายพันธุ์</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">ลักษณะมาตรฐานสายพันธุ์</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border-2 border-transparent hover:border-golden">
+       <div class="w-16 h-16 bg-gradient-to-br from-golden to-golden-dark rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-dark-brown mb-4">ขนาดและน้ำหนัก</h3>
+       <ul class="space-y-3 text-medium-brown">
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>เพศผู้: สูง 56-57 ซม.</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>เพศเมีย: สูง 54-56 ซม.</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>น้ำหนัก: 25-36 กก.</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>รูปร่างกะทัดรัด แข็งแรง</li>
+       </ul>
+      </div>
+      <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border-2 border-transparent hover:border-golden">
+       <div class="w-16 h-16 bg-gradient-to-br from-medium-brown to-dark-brown rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-dark-brown mb-4">สีขน</h3>
+       <ul class="space-y-3 text-medium-brown">
+        <li class="flex items-center"><span class="w-4 h-4 bg-black rounded-full mr-3"></span>สีดำ (Black)</li>
+        <li class="flex items-center"><span class="w-4 h-4 bg-yellow-400 rounded-full mr-3"></span>สีเหลือง (Yellow)</li>
+        <li class="flex items-center"><span class="w-4 h-4 bg-amber-800 rounded-full mr-3"></span>สีช็อกโกแลต (Chocolate)</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>ขนสองชั้น กันน้ำได้ดี</li>
+       </ul>
+      </div>
+      <div class="card-hover bg-white rounded-3xl p-8 shadow-lg border-2 border-transparent hover:border-golden">
+       <div class="w-16 h-16 bg-gradient-to-br from-light-brown to-medium-brown rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-dark-brown mb-4">ลักษณะเด่น</h3>
+       <ul class="space-y-3 text-medium-brown">
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>หัวกว้าง กะโหลกโค้งมน</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>ตาขนาดกลาง สีน้ำตาล</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>หูห้อย ติดกับหัว</li>
+        <li class="flex items-center"><span class="w-2 h-2 bg-golden rounded-full mr-3"></span>หางคล้ายนาก หนาที่โคน</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Personality Section -->
+   <section id="personality" class="py-20 bg-dark-brown text-cream">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-golden rounded-full text-sm font-medium mb-4">บุคลิกภาพ</span>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">นิสัยและบุคลิก</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        😊
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">เป็นมิตร</h3>
+       <p class="text-cream/80 text-sm">รักทุกคน ทั้งคนและสัตว์อื่น เหมาะสำหรับครอบครัวที่มีเด็ก</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        🧠
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">ฉลาด</h3>
+       <p class="text-cream/80 text-sm">เรียนรู้เร็ว ฝึกง่าย ติดอันดับสุนัขฉลาดที่สุดอันดับ 7 ของโลก</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        ⚡
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">กระตือรือร้น</h3>
+       <p class="text-cream/80 text-sm">มีพลังงานสูง ชอบเล่น ชอบทำกิจกรรมกลางแจ้ง</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        💖
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">ซื่อสัตย์</h3>
+       <p class="text-cream/80 text-sm">ผูกพันกับเจ้าของ ต้องการความรักและความสนใจ</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        🎾
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">ชอบเล่นคาบ</h3>
+       <p class="text-cream/80 text-sm">สัญชาตญาณการคาบและนำกลับยังคงแข็งแกร่ง</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        🌊
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">รักน้ำ</h3>
+       <p class="text-cream/80 text-sm">ว่ายน้ำเก่ง ขนกันน้ำ เท้าพังผืดช่วยว่ายน้ำ</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        🍽️
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">ตะกละ</h3>
+       <p class="text-cream/80 text-sm">กินเก่งมาก ต้องควบคุมอาหารเพื่อป้องกันโรคอ้วน</p>
+      </div>
+      <div class="bg-medium-brown/50 rounded-2xl p-6 text-center hover:bg-medium-brown/70 transition-all">
+       <div class="text-5xl mb-4">
+        😌
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-2">อดทน</h3>
+       <p class="text-cream/80 text-sm">อารมณ์ดี ไม่ก้าวร้าว เหมาะเป็นสุนัขบำบัด</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Nutrition Section -->
+   <section id="nutrition" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-dark-brown rounded-full text-sm font-medium mb-4">โภชนาการ</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">อาหารและโภชนาการ</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 space-y-6">
+       <div class="card-hover bg-gradient-to-r from-cream to-light-brown/20 rounded-2xl p-6 border-l-4 border-golden">
+        <h3 class="text-xl font-bold text-dark-brown mb-3">🥩 โปรตีนคุณภาพสูง</h3>
+        <p class="text-medium-brown">ควรมีโปรตีนจากเนื้อสัตว์เป็นส่วนผสมหลัก เช่น ไก่ เนื้อวัว ปลา หรือไข่ ประมาณ 25-30% ของอาหารทั้งหมด เพื่อรักษามวลกล้ามเนื้อ</p>
+       </div>
+       <div class="card-hover bg-gradient-to-r from-cream to-light-brown/20 rounded-2xl p-6 border-l-4 border-medium-brown">
+        <h3 class="text-xl font-bold text-dark-brown mb-3">🌾 คาร์โบไฮเดรตเชิงซ้อน</h3>
+        <p class="text-medium-brown">ข้าวกล้อง ข้าวโอ๊ต มันเทศ เป็นแหล่งพลังงานที่ดี หลีกเลี่ยงธัญพืชที่ผ่านการขัดสีหรือแป้งขาว</p>
+       </div>
+       <div class="card-hover bg-gradient-to-r from-cream to-light-brown/20 rounded-2xl p-6 border-l-4 border-dark-brown">
+        <h3 class="text-xl font-bold text-dark-brown mb-3">🥬 ผักและผลไม้</h3>
+        <p class="text-medium-brown">แครอท บร็อคโคลี่ บลูเบอร์รี่ แอปเปิ้ล เป็นแหล่งวิตามินและสารต้านอนุมูลอิสระที่ดี</p>
+       </div>
+       <div class="card-hover bg-gradient-to-r from-cream to-light-brown/20 rounded-2xl p-6 border-l-4 border-golden-dark">
+        <h3 class="text-xl font-bold text-dark-brown mb-3">⚠️ อาหารต้องห้าม</h3>
+        <p class="text-medium-brown">ช็อกโกแลต องุ่น ลูกเกด หัวหอม กระเทียม อะโวคาโด แมคคาเดเมีย เป็นพิษต่อสุนัข</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-b from-golden/20 to-golden/5 rounded-3xl p-6">
+       <h3 class="text-2xl font-bold text-dark-brown mb-6 text-center">📊 ปริมาณอาหารแนะนำ</h3>
+       <div class="space-y-4">
+        <div class="bg-white rounded-xl p-4 shadow">
+         <div class="flex justify-between items-center mb-2"><span class="font-medium text-dark-brown">ลูกสุนัข (2-4 เดือน)</span> <span class="text-golden font-bold">4 มื้อ/วัน</span>
+         </div>
+         <div class="w-full bg-light-brown/30 rounded-full h-2">
+          <div class="bg-golden h-2 rounded-full" style="width: 100%"></div>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow">
+         <div class="flex justify-between items-center mb-2"><span class="font-medium text-dark-brown">ลูกสุนัข (4-6 เดือน)</span> <span class="text-golden font-bold">3 มื้อ/วัน</span>
+         </div>
+         <div class="w-full bg-light-brown/30 rounded-full h-2">
+          <div class="bg-golden h-2 rounded-full" style="width: 75%"></div>
+         </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 shadow">
+         <div class="flex justify-between items-center mb-2"><span class="font-medium text-dark-brown">สุนัขโต (1 ปีขึ้นไป)</span> <span class="text-golden font-bold">2 มื้อ/วัน</span>
+         </div>
+         <div class="w-full bg-light-brown/30 rounded-full h-2">
+          <div class="bg-golden h-2 rounded-full" style="width: 50%"></div>
+         </div>
+        </div>
+        <div class="mt-6 p-4 bg-red-50 rounded-xl border border-red-200">
+         <p class="text-red-700 text-sm font-medium">⚠️ ลาบราดอร์มีแนวโน้มอ้วนง่าย ควรชั่งน้ำหนักเป็นประจำและปรับปริมาณอาหารตามกิจกรรม</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Exercise Section -->
+   <section id="exercise" class="py-20 bg-cream">
+ <div class="max-w-6xl mx-auto px-4">
+  <div class="text-center mb-16">
+   <span class="inline-block px-4 py-1 bg-golden/20 text-dark-brown rounded-full text-sm font-medium mb-4">กิจกรรม</span>
+   <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">การออกกำลังกาย</h2>
+   <div class="w-24 h-1 bg-golden mx-auto"></div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-12 mb-16">
+   <div class="relative overflow-hidden rounded-3xl min-h-[350px] flex items-center shadow-2xl group">
+    <img src="Milo3.jpg" alt="Exercise" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+    <div class="absolute inset-0 bg-gradient-to-t from-dark-brown/90 via-dark-brown/40 to-transparent"></div>
+    <div class="relative p-8 w-full z-10 text-white">
+     <h3 class="text-3xl font-bold mb-4">⏱️ เวลาที่ต้องการ</h3>
+     <div class="text-7xl font-bold text-golden mb-4 drop-shadow-lg">1-2 ชม.</div>
+     <p class="text-cream/90 text-lg font-medium">ต่อวัน สำหรับสุนัขโตที่มีสุขภาพดี แบ่งเป็น 2-3 รอบ</p>
+    </div>
+   </div>
+
+   <div class="space-y-4">
+    <div class="card-hover bg-white rounded-2xl p-5 shadow flex items-center space-x-4">
+     <div class="w-14 h-14 bg-golden/20 rounded-xl flex items-center justify-center text-2xl">🏃</div>
+     <div>
+      <h4 class="font-bold text-dark-brown">เดิน-วิ่ง</h4>
+      <p class="text-medium-brown text-sm">30-45 นาทีต่อครั้ง วันละ 2 รอบ</p>
+     </div>
+    </div>
+    <div class="card-hover bg-white rounded-2xl p-5 shadow flex items-center space-x-4">
+     <div class="w-14 h-14 bg-golden/20 rounded-xl flex items-center justify-center text-2xl">🎾</div>
+     <div>
+      <h4 class="font-bold text-dark-brown">เกมคาบลูกบอล</h4>
+      <p class="text-medium-brown text-sm">15-20 นาที กิจกรรมที่ลาบราดอร์ชอบที่สุด</p>
+     </div>
+    </div>
+    <div class="card-hover bg-white rounded-2xl p-5 shadow flex items-center space-x-4">
+     <div class="w-14 h-14 bg-golden/20 rounded-xl flex items-center justify-center text-2xl">🏊</div>
+     <div>
+      <h4 class="font-bold text-dark-brown">ว่ายน้ำ</h4>
+      <p class="text-medium-brown text-sm">ออกกำลังกายที่ดีที่สุด ไม่กระทบข้อต่อ</p>
+     </div>
+    </div>
+    <div class="card-hover bg-white rounded-2xl p-5 shadow flex items-center space-x-4">
+     <div class="w-14 h-14 bg-golden/20 rounded-xl flex items-center justify-center text-2xl">🧩</div>
+     <div>
+      <h4 class="font-bold text-dark-brown">เกมฝึกสมอง</h4>
+      <p class="text-medium-brown text-sm">ของเล่นปริศนา หาขนม กระตุ้นสมอง</p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="bg-yellow-50 border-2 border-golden rounded-2xl p-6">
+   <h4 class="font-bold text-dark-brown mb-3 flex items-center">
+    <svg class="w-6 h-6 text-golden mr-2" fill="currentColor" viewbox="0 0 24 24">
+     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+    </svg> ข้อควรระวัง
+   </h4>
+   <ul class="grid md:grid-cols-2 gap-3 text-medium-brown">
+    <li class="flex items-start"><span class="text-golden mr-2">•</span>ลูกสุนัขไม่ควรออกกำลังกายหนักจนกว่ากระดูกจะเจริญเติบโตเต็มที่ (12-18 เดือน)</li>
+    <li class="flex items-start"><span class="text-golden mr-2">•</span>หลีกเลี่ยงการออกกำลังกายในอากาศร้อนจัด ลาบราดอร์ทนร้อนได้ไม่ดี</li>
+    <li class="flex items-start"><span class="text-golden mr-2">•</span>ไม่ให้กินอาหารก่อนหรือหลังออกกำลังกาย 1 ชั่วโมง เพื่อป้องกันกระเพาะบิด</li>
+    <li class="flex items-start"><span class="text-golden mr-2">•</span>สังเกตอาการเหนื่อยล้าหรือเจ็บข้อต่อ โดยเฉพาะสุนัขสูงอายุ</li>
+   </ul>
+  </div>
+ </div>
+</section><!-- Health Section -->
+   <section id="health" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium mb-4">สุขภาพ</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">โรคทางพันธุกรรมที่ต้องระวัง</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="card-hover bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-8 border border-red-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+         <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-dark-brown">Hip Dysplasia (HD)</h3>
+       </div>
+       <p class="text-medium-brown mb-4">ความผิดปกติของข้อสะโพก ทำให้เดินกะเผลก เจ็บปวด และอาจเป็นโรคข้อเสื่อมในอนาคต</p>
+       <div class="bg-white rounded-xl p-4">
+        <p class="text-sm text-dark-brown font-medium">🔍 การป้องกัน: เลือกพ่อแม่พันธุ์ที่ผ่านการตรวจ HD, ควบคุมน้ำหนัก, หลีกเลี่ยงการกระโดดสูงในลูกสุนัข</p>
+       </div>
+      </div>
+      <div class="card-hover bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-8 border border-red-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+         <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-dark-brown">Progressive Retinal Atrophy (PRA)</h3>
+       </div>
+       <p class="text-medium-brown mb-4">โรคจอประสาทตาเสื่อม ทำให้ตาบอดได้ เริ่มจากมองไม่เห็นในที่มืดแล้วลุกลาม</p>
+       <div class="bg-white rounded-xl p-4">
+        <p class="text-sm text-dark-brown font-medium">🔍 การป้องกัน: ตรวจ DNA พ่อแม่พันธุ์ว่าไม่เป็นพาหะ, ตรวจตาประจำปี</p>
+       </div>
+      </div>
+      <div class="card-hover bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-8 border border-red-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+         <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-dark-brown">Exercise-Induced Collapse (EIC)</h3>
+       </div>
+       <p class="text-medium-brown mb-4">ภาวะล้มหลังออกกำลังกายหนัก กล้ามเนื้อขาหลังอ่อนแรง อาจล้มลงได้</p>
+       <div class="bg-white rounded-xl p-4">
+        <p class="text-sm text-dark-brown font-medium">🔍 การป้องกัน: ตรวจ DNA ก่อนผสมพันธุ์, หลีกเลี่ยงการออกกำลังกายหักโหมในสุนัขที่เป็นพาหะ</p>
+       </div>
+      </div>
+      <div class="card-hover bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-8 border border-red-100">
+       <div class="flex items-center mb-4">
+        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+         <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-bold text-dark-brown">โรคอ้วน (Obesity)</h3>
+       </div>
+       <p class="text-medium-brown mb-4">ลาบราดอร์มียีนกลายพันธุ์ที่ทำให้รู้สึกหิวตลอดเวลา เสี่ยงต่อโรคอ้วนสูงมาก</p>
+       <div class="bg-white rounded-xl p-4">
+        <p class="text-sm text-dark-brown font-medium">🔍 การป้องกัน: ควบคุมปริมาณอาหารอย่างเข้มงวด, ออกกำลังกายสม่ำเสมอ, ชั่งน้ำหนักทุกสัปดาห์</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Training Section -->
+   <section id="training" class="py-20 bg-gradient-to-b from-cream to-light-brown/20">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-dark-brown rounded-full text-sm font-medium mb-4">การฝึก</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">การฝึกและพัฒนาพฤติกรรม</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div><!-- Tabs -->
+     <div class="flex flex-wrap justify-center gap-2 mb-8"><button onclick="showTrainingTab('basic')" id="tab-basic" class="training-tab px-6 py-3 rounded-full font-medium transition-all bg-medium-brown text-cream">การฝึกพื้นฐาน</button> <button onclick="showTrainingTab('social')" id="tab-social" class="training-tab px-6 py-3 rounded-full font-medium transition-all bg-light-brown/30 text-dark-brown hover:bg-light-brown/50">การเข้าสังคม</button> <button onclick="showTrainingTab('behavior')" id="tab-behavior" class="training-tab px-6 py-3 rounded-full font-medium transition-all bg-light-brown/30 text-dark-brown hover:bg-light-brown/50">การจัดการพฤติกรรม</button>
+     </div><!-- Tab Contents -->
+     <div id="content-basic" class="training-content">
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+         <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="w-8 h-8 bg-golden rounded-full flex items-center justify-center text-white font-bold mr-3">1</span> นั่ง (Sit)</h4>
+         <p class="text-medium-brown">ถือขนมไว้เหนือหัวสุนัข ค่อยๆ ยกขึ้น สุนัขจะนั่งลงตามธรรมชาติ พอนั่งปุ๊บ พูด "นั่ง" แล้วให้รางวัลทันที</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+         <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="w-8 h-8 bg-golden rounded-full flex items-center justify-center text-white font-bold mr-3">2</span> หมอบ (Down)</h4>
+         <p class="text-medium-brown">เริ่มจากท่านั่ง ถือขนมลากลงพื้นระหว่างขาหน้า สุนัขจะหมอบตาม พูด "หมอบ" แล้วให้รางวัล</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+         <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="w-8 h-8 bg-golden rounded-full flex items-center justify-center text-white font-bold mr-3">3</span> มา (Come)</h4>
+         <p class="text-medium-brown">ใช้สายจูงยาว เรียก "มา" ด้วยเสียงสดใส ค่อยดึงเบาๆ พอมาถึงให้รางวัลและชมเชยอย่างมาก</p>
+        </div>
+       </div>
+       <div class="space-y-6">
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+         <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="w-8 h-8 bg-golden rounded-full flex items-center justify-center text-white font-bold mr-3">4</span> อยู่ (Stay)</h4>
+         <p class="text-medium-brown">สั่งนั่ง ยกฝ่ามือขึ้นพูด "อยู่" ถอยหลังทีละก้าว ถ้าไม่ขยับ กลับไปให้รางวัล ค่อยๆ เพิ่มระยะและเวลา</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+         <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="w-8 h-8 bg-golden rounded-full flex items-center justify-center text-white font-bold mr-3">5</span> เดินข้าง (Heel)</h4>
+         <p class="text-medium-brown">ถือขนมไว้ข้างลำตัว ให้สุนัขเดินชิดขา พูด "เดินข้าง" ให้รางวัลเป็นระยะขณะเดินอยู่ในตำแหน่งที่ถูกต้อง</p>
+        </div>
+        <div class="bg-gradient-to-r from-golden/20 to-golden/10 rounded-2xl p-6 border-2 border-golden">
+         <h4 class="text-xl font-bold text-dark-brown mb-3">💡 เคล็ดลับสำคัญ</h4>
+         <ul class="text-medium-brown space-y-2">
+          <li>• ฝึกช่วงสั้นๆ 5-10 นาที วันละหลายรอบ</li>
+          <li>• ใช้ Positive Reinforcement เท่านั้น</li>
+          <li>• อดทนและคงเส้นคงวา</li>
+          <li>• จบการฝึกด้วยความสำเร็จเสมอ</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="content-social" class="training-content hidden">
+      <div class="bg-white rounded-3xl p-8 shadow-lg">
+       <h3 class="text-2xl font-bold text-dark-brown mb-6 text-center">🐕 การเข้าสังคม (Socialization)</h3>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div class="text-center p-6 bg-cream rounded-2xl">
+         <div class="text-4xl mb-4">
+          👶
+         </div>
+         <h4 class="font-bold text-dark-brown mb-2">กับคน</h4>
+         <p class="text-medium-brown text-sm">พบปะคนหลากหลายวัย เพศ การแต่งกาย ตั้งแต่อายุ 3-14 สัปดาห์</p>
+        </div>
+        <div class="text-center p-6 bg-cream rounded-2xl">
+         <div class="text-4xl mb-4">
+          🐕
+         </div>
+         <h4 class="font-bold text-dark-brown mb-2">กับสุนัขอื่น</h4>
+         <p class="text-medium-brown text-sm">เล่นกับสุนัขที่ฉีดวัคซีนครบ เรียนรู้ภาษากายและขอบเขต</p>
+        </div>
+        <div class="text-center p-6 bg-cream rounded-2xl">
+         <div class="text-4xl mb-4">
+          🏙️
+         </div>
+         <h4 class="font-bold text-dark-brown mb-2">กับสิ่งแวดล้อม</h4>
+         <p class="text-medium-brown text-sm">เสียง รถยนต์ ร้านค้า สวนสาธารณะ พื้นผิวต่างๆ</p>
+        </div>
+       </div>
+       <div class="mt-8 p-6 bg-yellow-50 rounded-2xl border border-golden">
+        <h4 class="font-bold text-dark-brown mb-3">⏰ ช่วงเวลาทอง (Critical Period)</h4>
+        <p class="text-medium-brown">อายุ 3-14 สัปดาห์ เป็นช่วงที่ลูกสุนัขเรียนรู้และปรับตัวได้ดีที่สุด ประสบการณ์ในช่วงนี้จะส่งผลต่อพฤติกรรมไปตลอดชีวิต</p>
+       </div>
+      </div>
+     </div>
+     <div id="content-behavior" class="training-content hidden">
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="text-2xl mr-3">🦷</span> การกัดแทะ</h4>
+        <p class="text-medium-brown mb-4">ลูกสุนัขกัดเป็นเรื่องปกติ แต่ต้องสอนให้ถูกต้อง</p>
+        <ul class="text-medium-brown space-y-2 text-sm">
+         <li>✓ เบี่ยงเบนความสนใจไปที่ของเล่น</li>
+         <li>✓ หยุดเล่นทันทีเมื่อถูกกัด (ร้อง "โอ๊ย!")</li>
+         <li>✓ ให้ของเล่นเย็นช่วงฟันน้ำนมหลุด</li>
+         <li>✗ ห้ามตี หรือใช้ความรุนแรง</li>
+        </ul>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="text-2xl mr-3">🏠</span> การฝึกเข้าห้องน้ำ</h4>
+        <p class="text-medium-brown mb-4">สร้างตารางเวลาและความสม่ำเสมอ</p>
+        <ul class="text-medium-brown space-y-2 text-sm">
+         <li>✓ พาออกไปทุก 2-3 ชั่วโมง</li>
+         <li>✓ หลังกินอาหาร นอนตื่น และเล่น</li>
+         <li>✓ ชมเชยทันทีเมื่อทำถูกที่</li>
+         <li>✗ ห้ามดุหรือลงโทษเมื่อทำผิดที่</li>
+        </ul>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="text-2xl mr-3">🚪</span> ความวิตกกังวลเมื่อถูกทิ้ง</h4>
+        <p class="text-medium-brown mb-4">ฝึกให้อยู่คนเดียวได้ทีละน้อย</p>
+        <ul class="text-medium-brown space-y-2 text-sm">
+         <li>✓ เริ่มจากออกไปไม่กี่วินาที</li>
+         <li>✓ ค่อยๆ เพิ่มเวลาทีละน้อย</li>
+         <li>✓ ให้ของเล่นหรือขนมก่อนออกไป</li>
+         <li>✓ ไม่ทำให้การออก/เข้าบ้านเป็นเรื่องใหญ่</li>
+        </ul>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg">
+        <h4 class="text-xl font-bold text-dark-brown mb-4 flex items-center"><span class="text-2xl mr-3">🐾</span> การกระโดดใส่คน</h4>
+        <p class="text-medium-brown mb-4">สอนการทักทายอย่างสุภาพ</p>
+        <ul class="text-medium-brown space-y-2 text-sm">
+         <li>✓ หันหลังหรือเดินออกเมื่อกระโดด</li>
+         <li>✓ ให้ความสนใจเมื่อขาทั้ง 4 อยู่บนพื้น</li>
+         <li>✓ สอนให้ "นั่ง" ก่อนได้รับความสนใจ</li>
+         <li>✓ บอกแขกให้ทำเหมือนกัน</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Farm Selection Section -->
+   <section id="farm" class="py-20 bg-medium-brown text-cream">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-golden rounded-full text-sm font-medium mb-4">การเลือกซื้อ</span>
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">วิธีเลือกฟาร์มมาตรฐาน</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">ใบรับรองสุขภาพ</h3>
+       <p class="text-cream/80">ตรวจสอบว่าพ่อแม่พันธุ์ผ่านการตรวจ HD, ED, PRA, EIC และมีใบรับรองจากสัตวแพทย์</p>
+      </div>
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">สภาพแวดล้อม</h3>
+       <p class="text-cream/80">ฟาร์มสะอาด กว้างขวาง ลูกสุนัขได้เล่นและเข้าสังคม ไม่ขังในกรงแคบ</p>
+      </div>
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">เจอพ่อแม่พันธุ์</h3>
+       <p class="text-cream/80">ฟาร์มที่ดีจะให้คุณเจอพ่อแม่พันธุ์ได้ สังเกตอารมณ์และลักษณะของพวกเขา</p>
+      </div>
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">สัญญาและการรับประกัน</h3>
+       <p class="text-cream/80">มีสัญญาซื้อขายชัดเจน รับประกันสุขภาพ และพร้อมรับคืนหากมีปัญหา</p>
+      </div>
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">อายุที่เหมาะสม</h3>
+       <p class="text-cream/80">ลูกสุนัขควรอยู่กับแม่อย่างน้อย 8 สัปดาห์ ฟาร์มที่ดีไม่รีบส่งก่อนเวลา</p>
+      </div>
+      <div class="bg-dark-brown/50 rounded-2xl p-6 hover:bg-dark-brown/70 transition-all">
+       <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-golden mb-3">ถามคำถาม</h3>
+       <p class="text-cream/80">ฟาร์มที่ดีจะถามคำถามคุณมากมาย เพื่อให้แน่ใจว่าลูกสุนัขจะไปอยู่บ้านที่ดี</p>
+      </div>
+     </div>
+     <div class="mt-12 bg-gradient-to-r from-red-900/50 to-red-800/50 rounded-2xl p-6 border border-red-500/50">
+      <h4 class="text-xl font-bold text-red-300 mb-3 flex items-center">
+       <svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+       </svg> สัญญาณเตือน - หลีกเลี่ยงฟาร์มที่:</h4>
+      <div class="grid md:grid-cols-2 gap-4 text-cream/80">
+       <ul class="space-y-2">
+        <li>❌ ไม่ให้เข้าชมฟาร์ม</li>
+        <li>❌ ไม่แสดงพ่อแม่พันธุ์</li>
+        <li>❌ ขายลูกสุนัขอายุน้อยกว่า 8 สัปดาห์</li>
+       </ul>
+       <ul class="space-y-2">
+        <li>❌ ไม่มีเอกสารสุขภาพหรือวัคซีน</li>
+        <li>❌ ราคาถูกผิดปกติ</li>
+        <li>❌ มีลูกสุนัขขายตลอดทั้งปี</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 bg-gradient-to-b from-cream to-light-brown/30">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-1 bg-golden/20 text-dark-brown rounded-full text-sm font-medium mb-4">ติดต่อ</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-dark-brown mb-4">ติดต่อเรา</h2>
+      <div class="w-24 h-1 bg-golden mx-auto"></div>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12">
+      <div class="space-y-8">
+       <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start space-x-4">
+        <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-bold text-dark-brown text-lg">โทรศัพท์</h3>
+         <p id="contact-phone" class="text-medium-brown">099-610-2689</p>
+         <p class="text-sm text-medium-brown/70">จันทร์ - ศุกร์ 9:00 - 18:00 น.</p>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start space-x-4">
+        <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-bold text-dark-brown text-lg">อีเมล</h3>
+         <p id="contact-email" class="text-medium-brown">ksatupan@gmail.com</p>
+         <p class="text-sm text-medium-brown/70">ตอบกลับภายใน 24 ชั่วโมง</p>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 shadow-lg flex items-start space-x-4">
+        <div class="w-14 h-14 bg-golden rounded-xl flex items-center justify-center flex-shrink-0">
+         <svg class="w-7 h-7 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg>
+        </div>
+        <div>
+         <h3 class="font-bold text-dark-brown text-lg">ที่ตั้ง</h3>
+         <p class="text-medium-brown">นครสวรรค์, ประเทศไทย</p>
+         <p class="text-sm text-medium-brown/70">นัดเยี่ยมชมฟาร์มล่วงหน้า</p>
+        </div>
+       </div>
+       <div class="flex space-x-4"><a href="#" class="w-12 h-12 bg-dark-brown rounded-xl flex items-center justify-center hover:bg-medium-brown transition-all">
+         <svg class="w-6 h-6 text-cream" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg></a> <a href="#" class="w-12 h-12 bg-dark-brown rounded-xl flex items-center justify-center hover:bg-medium-brown transition-all">
+         <svg class="w-6 h-6 text-cream" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="w-12 h-12 bg-dark-brown rounded-xl flex items-center justify-center hover:bg-medium-brown transition-all">
+         <svg class="w-6 h-6 text-cream" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+         </svg></a>
+       </div>
+      </div><!-- Contact Form -->
+      <div class="bg-white rounded-3xl p-8 shadow-xl">
+       <h3 class="text-2xl font-bold text-dark-brown mb-6">ส่งข้อความถึงเรา</h3>
+       <form id="contact-form" class="space-y-5">
+        <div><label for="name" class="block text-sm font-medium text-dark-brown mb-2">ชื่อ-นามสกุล</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 border-2 border-light-brown/30 rounded-xl focus:border-golden focus:outline-none transition-all" placeholder="กรอกชื่อของคุณ">
+        </div>
+        <div><label for="email" class="block text-sm font-medium text-dark-brown mb-2">อีเมล</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-light-brown/30 rounded-xl focus:border-golden focus:outline-none transition-all" placeholder="example@email.com">
+        </div>
+        <div><label for="subject" class="block text-sm font-medium text-dark-brown mb-2">หัวข้อ</label> <select id="subject" name="subject" class="w-full px-4 py-3 border-2 border-light-brown/30 rounded-xl focus:border-golden focus:outline-none transition-all"> <option value="">เลือกหัวข้อ</option> <option value="inquiry">สอบถามข้อมูลทั่วไป</option> <option value="puppy">สนใจลูกสุนัข</option> <option value="health">คำถามเกี่ยวกับสุขภาพ</option> <option value="training">คำถามเกี่ยวกับการฝึก</option> <option value="other">อื่นๆ</option> </select>
+        </div>
+        <div><label for="message" class="block text-sm font-medium text-dark-brown mb-2">ข้อความ</label> <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border-2 border-light-brown/30 rounded-xl focus:border-golden focus:outline-none transition-all resize-none" placeholder="เขียนข้อความของคุณ..."></textarea>
+        </div><button type="submit" class="w-full py-4 bg-gradient-to-r from-golden to-golden-dark text-dark-brown font-bold rounded-xl hover:shadow-lg transition-all flex items-center justify-center space-x-2"> <span>ส่งข้อความ</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+         </svg></button>
+       </form>
+       <div id="form-success" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl text-center">
+        ✅ ส่งข้อความสำเร็จ! เราจะติดต่อกลับโดยเร็ว
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-dark-brown text-cream py-12">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="flex flex-col md:flex-row justify-between items-center">
+      <div class="flex items-center space-x-2 mb-6 md:mb-0">
+       <svg class="w-10 h-10 text-golden" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 7 4 7 7c0 2 1 3.5 2 4.5C7.5 12.5 6 14 6 16c0 3 2.5 6 6 6s6-3 6-6c0-2-1.5-3.5-3-4.5 1-1 2-2.5 2-4.5 0-3-2.5-5-5-5zm-3 5c0-.5.5-1 1-1s1 .5 1 1-.5 1-1 1-1-.5-1-1zm5 0c0-.5.5-1 1-1s1 .5 1 1-.5 1-1 1-1-.5-1-1zm-2 10c-1.5 0-3-1-3-2.5S10.5 12 12 12s3 1 3 2.5-1.5 2.5-3 2.5z" />
+       </svg><span id="footer-title" class="text-2xl font-bold text-golden">Kranphitcha</span>
+      </div>
+      <div class="text-center md:text-right">
+       <p class="text-cream/70">© 2024 Kranphitcha. สงวนลิขสิทธิ์</p>
+       <p class="text-cream/50 text-sm mt-1">สร้างด้วยความรักสำหรับคนรักลาบราดอร์ 🐕</p>
+      </div>
+     </div>
+    </div>
+   </footer><!-- Chatbot -->
+   <div id="chatbot-container" class="fixed bottom-6 right-6 z-50"><button id="chatbot-toggle" class="w-16 h-16 bg-gradient-to-r from-golden to-golden-dark rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+     <svg id="chat-icon" class="w-8 h-8 text-dark-brown" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+     </svg>
+     <svg id="close-icon" class="w-8 h-8 text-dark-brown hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+     </svg></button>
+    <div id="chatbot-window" class="hidden absolute bottom-20 right-0 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl overflow-hidden">
+     <div class="bg-gradient-to-r from-medium-brown to-dark-brown p-4">
+      <div class="flex items-center space-x-3">
+       <div class="w-12 h-12 bg-golden rounded-full flex items-center justify-center"><span class="text-2xl">🐕</span>
+       </div>
+       <div>
+        <h4 class="text-cream font-bold">Lab Assistant</h4>
+        <p class="text-cream/70 text-sm">ถามอะไรก็ได้เกี่ยวกับลาบราดอร์!</p>
+       </div>
+      </div>
+     </div>
+     <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 bg-cream/50">
+      <div class="chat-bubble flex items-start space-x-2">
+       <div class="w-8 h-8 bg-golden rounded-full flex items-center justify-center flex-shrink-0"><span>🐕</span>
+       </div>
+       <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow max-w-[80%]">
+        <p class="text-dark-brown text-sm">สวัสดีครับ! ผมเป็นผู้ช่วยของ Kranphitcha ยินดีตอบคำถามเกี่ยวกับลาบราดอร์ครับ 🐾</p>
+       </div>
+      </div>
+     </div>
+     <div class="p-4 border-t bg-white">
+      <div class="flex space-x-2"><input type="text" id="chat-input" placeholder="พิมพ์คำถามของคุณ..." class="flex-1 px-4 py-3 border-2 border-light-brown/30 rounded-xl focus:border-golden focus:outline-none text-sm"> <button id="send-btn" class="px-4 py-3 bg-golden text-dark-brown rounded-xl hover:bg-golden-dark transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg></button>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3"><button onclick="askQuestion('ลาบราดอร์กินอะไรได้บ้าง?')" class="text-xs px-3 py-1 bg-light-brown/20 text-dark-brown rounded-full hover:bg-light-brown/40 transition-all">อาหาร</button> <button onclick="askQuestion('ลาบราดอร์ต้องออกกำลังกายเท่าไหร่?')" class="text-xs px-3 py-1 bg-light-brown/20 text-dark-brown rounded-full hover:bg-light-brown/40 transition-all">ออกกำลังกาย</button> <button onclick="askQuestion('โรคที่พบบ่อยในลาบราดอร์?')" class="text-xs px-3 py-1 bg-light-brown/20 text-dark-brown rounded-full hover:bg-light-brown/40 transition-all">สุขภาพ</button> <button onclick="askQuestion('วิธีฝึกลาบราดอร์?')" class="text-xs px-3 py-1 bg-light-brown/20 text-dark-brown rounded-full hover:bg-light-brown/40 transition-all">การฝึก</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title: 'Kranphitcha',
+      hero_tagline: 'สุนัขที่ดีที่สุดสำหรับครอบครัว',
+      contact_phone: '02-xxx-xxxx',
+      contact_email: 'info@kranphitcha.com',
+      background_color: '#FDF6E9',
+      surface_color: '#FFFFFF',
+      text_color: '#5D3A1A',
+      primary_action_color: '#F4C430',
+      secondary_action_color: '#8B5A2B',
+      font_family: 'Prompt',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          
+          // Update site title
+          const siteTitle = document.getElementById('site-title');
+          const footerTitle = document.getElementById('footer-title');
+          if (siteTitle) siteTitle.textContent = config.site_title || defaultConfig.site_title;
+          if (footerTitle) footerTitle.textContent = config.site_title || defaultConfig.site_title;
+          
+          // Update hero tagline
+          const heroTagline = document.getElementById('hero-tagline');
+          if (heroTagline) heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+          
+          // Update contact info
+          const contactPhone = document.getElementById('contact-phone');
+          const contactEmail = document.getElementById('contact-email');
+          if (contactPhone) contactPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+          if (contactEmail) contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+          
+          // Update colors
+          document.documentElement.style.setProperty('--bg-color', config.background_color || defaultConfig.background_color);
+          document.documentElement.style.setProperty('--surface-color', config.surface_color || defaultConfig.surface_color);
+          document.documentElement.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+          document.documentElement.style.setProperty('--primary-action', config.primary_action_color || defaultConfig.primary_action_color);
+          document.documentElement.style.setProperty('--secondary-action', config.secondary_action_color || defaultConfig.secondary_action_color);
+          
+          // Update font
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+          
+          const fontSize = config.font_size || defaultConfig.font_size;
+          document.body.style.fontSize = `${fontSize}px`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => { config.primary_action_color = value; window.elementSdk.setConfig({ primary_action_color: value }); }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => { config.secondary_action_color = value; window.elementSdk.setConfig({ secondary_action_color: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+          ['contact_email', config.contact_email || defaultConfig.contact_email]
+        ])
+      });
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Training tabs
+    function showTrainingTab(tabName) {
+      // Hide all contents
+      document.querySelectorAll('.training-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      
+      // Reset all tabs
+      document.querySelectorAll('.training-tab').forEach(tab => {
+        tab.classList.remove('bg-medium-brown', 'text-cream');
+        tab.classList.add('bg-light-brown/30', 'text-dark-brown');
+      });
+      
+      // Show selected content
+      document.getElementById(`content-${tabName}`).classList.remove('hidden');
+      
+      // Highlight selected tab
+      const selectedTab = document.getElementById(`tab-${tabName}`);
+      selectedTab.classList.remove('bg-light-brown/30', 'text-dark-brown');
+      selectedTab.classList.add('bg-medium-brown', 'text-cream');
+    }
+
+    // Contact form
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('form-success').classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        document.getElementById('form-success').classList.add('hidden');
+      }, 5000);
+    });
+
+    // Chatbot
+    const chatbotToggle = document.getElementById('chatbot-toggle');
+    const chatbotWindow = document.getElementById('chatbot-window');
+    const chatIcon = document.getElementById('chat-icon');
+    const closeIcon = document.getElementById('close-icon');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    chatbotToggle.addEventListener('click', () => {
+      chatbotWindow.classList.toggle('hidden');
+      chatIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    // Chatbot responses
+    const chatResponses = {
+      'อาหาร': 'ลาบราดอร์ควรกินอาหารที่มีโปรตีนคุณภาพสูง 25-30% เช่น ไก่ เนื้อวัว ปลา ควบคู่กับคาร์โบไฮเดรตเชิงซ้อนอย่างข้าวกล้องหรือมันเทศ ผักและผลไม้ที่ปลอดภัย และต้องหลีกเลี่ยงช็อกโกแลต องุ่น หัวหอม กระเทียมอย่างเด็ดขาดครับ! 🍖',
+      'ออกกำลังกาย': 'ลาบราดอร์โตต้องการออกกำลังกาย 1-2 ชั่วโมงต่อวัน แบ่งเป็น 2-3 รอบ กิจกรรมที่เหมาะ ได้แก่ เดิน-วิ่ง เกมคาบลูกบอล และว่ายน้ำ ซึ่งเป็นกิจกรรมที่ลาบราดอร์ชื่นชอบมาก! 🏃‍♂️',
+      'สุขภาพ': 'โรคทางพันธุกรรมที่ต้องระวังในลาบราดอร์ ได้แก่ Hip Dysplasia (ข้อสะโพกเสื่อม), PRA (โรคจอประสาทตาเสื่อม), EIC (ล้มหลังออกกำลังกาย) และโรคอ้วน ควรเลือกซื้อจากฟาร์มที่ตรวจสุขภาพพ่อแม่พันธุ์ครับ 🏥',
+      'การฝึก': 'ลาบราดอร์ฉลาดและเรียนรู้เร็ว! เริ่มจากคำสั่งพื้นฐาน นั่ง หมอบ มา อยู่ ใช้ Positive Reinforcement ฝึกช่วงสั้นๆ 5-10 นาที วันละหลายรอบ และอดทนคงเส้นคงวาครับ 🎓',
+      'ราคา': 'ราคาลูกลาบราดอร์ขึ้นอยู่กับสายพันธุ์และคุณภาพ โดยทั่วไปอยู่ที่ 15,000-50,000 บาท ฟาร์มที่มีใบรับรองสุขภาพและพ่อแม่พันธุ์ดีอาจมีราคาสูงกว่า แต่คุ้มค่าในระยะยาวครับ 💰',
+      'อายุ': 'ลาบราดอร์มีอายุขัยเฉลี่ย 10-12 ปี การดูแลสุขภาพที่ดี อาหารที่เหมาะสม และการออกกำลังกายสม่ำเสมอจะช่วยให้น้องมีสุขภาพดีและอยู่กับเราได้นานขึ้นครับ 🎂',
+      'default': 'ขอบคุณสำหรับคำถามครับ! ผมสามารถตอบเกี่ยวกับอาหาร การออกกำลังกาย สุขภาพ การฝึก ราคา และอายุขัยของลาบราดอร์ได้ครับ ลองถามมาได้เลย! 🐕'
+    };
+
+    function addBotMessage(text) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-bubble flex items-start space-x-2';
+      messageDiv.innerHTML = `
+        <div class="w-8 h-8 bg-golden rounded-full flex items-center justify-center flex-shrink-0">
+          <span>🐕</span>
+        </div>
+        <div class="bg-white rounded-2xl rounded-tl-none p-3 shadow max-w-[80%]">
+          <p class="text-dark-brown text-sm">${text}</p>
+        </div>
+      `;
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-bubble flex items-start space-x-2 justify-end';
+      messageDiv.innerHTML = `
+        <div class="bg-golden rounded-2xl rounded-tr-none p-3 shadow max-w-[80%]">
+          <p class="text-dark-brown text-sm">${text}</p>
+        </div>
+      `;
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotResponse(question) {
+      const lowerQuestion = question.toLowerCase();
+      if (lowerQuestion.includes('อาหาร') || lowerQuestion.includes('กิน')) {
+        return chatResponses['อาหาร'];
+      } else if (lowerQuestion.includes('ออกกำลังกาย') || lowerQuestion.includes('เดิน') || lowerQuestion.includes('วิ่ง')) {
+        return chatResponses['ออกกำลังกาย'];
+      } else if (lowerQuestion.includes('สุขภาพ') || lowerQuestion.includes('โรค') || lowerQuestion.includes('ป่วย')) {
+        return chatResponses['สุขภาพ'];
+      } else if (lowerQuestion.includes('ฝึก') || lowerQuestion.includes('สอน') || lowerQuestion.includes('เทรน')) {
+        return chatResponses['การฝึก'];
+      } else if (lowerQuestion.includes('ราคา') || lowerQuestion.includes('เงิน') || lowerQuestion.includes('บาท')) {
+        return chatResponses['ราคา'];
+      } else if (lowerQuestion.includes('อายุ') || lowerQuestion.includes('ปี')) {
+        return chatResponses['อายุ'];
+      }
+      return chatResponses['default'];
+    }
+
+    function sendMessage() {
+      const message = chatInput.value.trim();
+      if (message) {
+        addUserMessage(message);
+        chatInput.value = '';
+        
+        setTimeout(() => {
+          addBotMessage(getBotResponse(message));
+        }, 500);
+      }
+    }
+
+    function askQuestion(question) {
+      addUserMessage(question);
+      setTimeout(() => {
+        addBotMessage(getBotResponse(question));
+      }, 500);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d3880ca66b48966',t:'MTc3MjAzNjE0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ </html> 
